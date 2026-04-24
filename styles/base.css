@@ -1,0 +1,206 @@
+/* ═══════════════════════════ DESIGN TOKENS ════════════════════════════════ */
+:root {
+  /* Surfaces */
+  --bg:          #FFFFFF;
+  --surface:     #FFFFFF;
+  --surface-dim: #F7F7F7;
+  --line:        #EBEBEB;
+
+  /* Typography */
+  --ink:         #0A0A0A;
+  --muted:       #717171;
+  --faint:       #ABABAB;
+
+  /* Accent — pure black */
+  --accent:      #0A0A0A;
+  --accent-soft: #F2F2F2;
+  --on-accent:   #FFFFFF;
+
+  /* Semantic */
+  --green:       #00B448;
+  --green-soft:  #E8F9EF;
+  --amber:       #E07000;
+  --amber-soft:  #FEF3E2;
+  --red:         #D92B2B;
+  --red-soft:    #FDECEC;
+
+  /* Geometry */
+  --radius-sm:   10px;
+  --radius:      16px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+
+  /* Elevation */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.06);
+  --shadow:      0 2px 16px rgba(0,0,0,.07);
+
+  /* Layout */
+  --header-h:    66px;
+  --gap:         1.5rem;
+}
+
+/* ═══════════════════════════ DARK MODE TOKENS ══════════════════════════════ */
+[data-theme="dark"] {
+  --bg:          #111111;
+  --surface:     #161616;
+  --surface-dim: #1E1E1E;
+  --line:        #2A2A2A;
+
+  --ink:         #EBEBEB;
+  --muted:       #888888;
+  --faint:       #505050;
+
+  --accent:      #EBEBEB;
+  --accent-soft: #252525;
+  --on-accent:   #111111;
+
+  --green-soft:  #0D2B1A;
+  --amber-soft:  #2A1A00;
+  --red-soft:    #2B0D0D;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.4);
+  --shadow:      0 2px 20px rgba(0,0,0,.5);
+}
+
+/* Overrides for hardcoded colours that don't use tokens */
+[data-theme="dark"] .fav-status--to_buy         { background: #1a2540; color: #6090ff; }
+[data-theme="dark"] .dropdown-item--danger:hover { background: #3b1520; }
+[data-theme="dark"] .panel-item-remove:hover     { background: #3b1520; }
+[data-theme="dark"] .card--danger                { border-color: #5a2222; }
+[data-theme="dark"] .fav-nav-action              { color: rgba(255,255,255,.35); }
+[data-theme="dark"] .fav-nav-action:hover        { background: rgba(255,255,255,.09); color: rgba(255,255,255,.75); }
+[data-theme="dark"] .fav-nav-item--list .fav-nav-action       { color: rgba(0,0,0,.4); }
+[data-theme="dark"] .fav-nav-item--list .fav-nav-action:hover { background: rgba(0,0,0,.1); color: rgba(0,0,0,.75); }
+[data-theme="dark"] .fav-nav-item--list.fav-nav-item--active  { box-shadow: inset 0 0 0 2px rgba(0,0,0,.2); }
+
+/* List spacing in dark mode — separators are less visible so items need extra air */
+[data-theme="dark"] .comp-list    { gap: .7rem; }
+[data-theme="dark"] .notif-list   { gap: .45rem; }
+[data-theme="dark"] .result-group { gap: 1.5rem; }
+[data-theme="dark"] .fav-grid     { gap: 1.25rem; }
+[data-theme="dark"] .recent-list .recent-item    { padding: 1.1rem 0; }
+[data-theme="dark"] .setting-list .setting-row   { padding: 1.1rem 0; }
+[data-theme="dark"] .shortcut-list .shortcut-row { padding: 1rem 0; }
+[data-theme="dark"] .detail-list dt,
+[data-theme="dark"] .detail-list dd              { padding: .75rem 0; }
+
+/* ═══════════════════════════ RESET ════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 { line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+input, button { font: inherit; }
+
+/* ═══════════════════════════ ATOMS ════════════════════════════════════════ */
+
+/* Pill */
+.pill {
+  display: inline-flex; align-items: center;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-size: .75rem; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0;
+  letter-spacing: -.01em;
+}
+.pill-muted { background: var(--surface-dim); color: var(--muted); }
+.pill-teal  { background: var(--accent-soft); color: var(--accent); }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-size: .75rem; font-weight: 700;
+  white-space: nowrap; letter-spacing: .01em;
+}
+.badge-good    { background: var(--green-soft);  color: var(--green); }
+.badge-neutral { background: var(--surface-dim); color: var(--muted); }
+.badge-watch   { background: var(--amber-soft);  color: var(--amber); }
+.badge-bad     { background: var(--red-soft);    color: var(--red); }
+
+/* Chip row */
+.chip-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip {
+  padding: .35rem .75rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 500;
+  background: var(--surface-dim); color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* Card kicker */
+.card-kicker {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: .65rem;
+}
+.card-title { font-size: .95rem; font-weight: 600; letter-spacing: -.01em; }
+
+/* Caption */
+.caption { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+/* Mini title */
+.mini-title {
+  font-size: .68rem; font-weight: 700; color: var(--faint);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: .5rem;
+}
+
+/* Big score */
+.big-score {
+  font-size: 1.7rem; font-weight: 800; line-height: 1;
+  letter-spacing: -.04em; color: var(--accent);
+}
+
+/* Eyebrow */
+.eyebrow {
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: .8rem;
+}
+
+/* Pill list */
+.pill-list {
+  list-style: none; display: flex; flex-wrap: wrap; gap: .4rem;
+}
+.pill-list li {
+  padding: .4rem .65rem; border-radius: var(--radius-sm);
+  font-size: .77rem; line-height: 1.4;
+  background: var(--surface-dim); color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pill-list-warn li {
+  background: var(--amber-soft); color: var(--amber);
+  border-color: transparent;
+}
+
+/* Detail list */
+.detail-list { margin: 0; }
+.detail-list dt, .detail-list dd {
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+}
+.detail-list dt { float: left; color: var(--muted); }
+.detail-list dd { text-align: right; font-weight: 600; clear: right; }
+
+/* Utilities */
+.mt-1  { margin-top: .85rem; }
+.gap-sm { gap: .75rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}

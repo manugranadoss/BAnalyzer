@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"require\\('./src/analyze'\\)\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(node *)",
+      "Bash(npm install *)",
+      "Bash(npm start *)",
+      "Bash(curl -s -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\":\"https://www.milanuncios.com/nintendo-switch/nintendo-switch-590674599.htm\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\":\"https://www.vinted.es/items/8646333078-adidas-vintage-track-bomber-jacket-classic-style-flow-y2k-original-old-money-90s?referrer=catalog\"}')",
+      "Bash(pkill -f \"node server.js\")",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\":\"https://es.wallapop.com/item/test-1\"}')",
+      "Bash(fly logs *)",
+      "Bash(curl -s -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\": \"https://es.wallapop.com/item/iphone-15-pro-max-1028734632\"}')",
+      "Bash(curl -s -H 'Accept: application/json' -H 'Accept-Language: es-ES,es;q=0.9' -H 'DeviceOS: 0' -H 'Origin: https://es.wallapop.com' -H 'Referer: https://es.wallapop.com/' -A 'Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/124.0.0.0 Safari/537.36' https://api.wallapop.com/api/v3/items/1028734632)",
+      "Bash(curl -sv -H 'Accept: application/json' -H 'Accept-Language: es-ES,es;q=0.9' -H 'DeviceOS: 0' -A 'Mozilla/5.0 Chrome/124.0.0.0 Safari/537.36' https://api.wallapop.com/api/v3/items/test123)",
+      "Bash(curl -sv -H 'Accept: application/json' -H 'Accept-Language: es-ES,es;q=0.9' -H 'DeviceOS: 0' -H 'Origin: https://es.wallapop.com' -A 'Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36' https://api.wallapop.com/api/v3/items/1175044584)",
+      "Bash(curl -s -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\": \"https://es.wallapop.com/item/iphone-15-blanco-1251998470\"}')",
+      "Bash(time curl *)",
+      "Bash(curl -s -X POST http://localhost:3000/api/analyze -H 'Content-Type: application/json' -d '{\"url\": \"https://es.wallapop.com/item/iphone-15-256gb-1252840951\"}')",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill *)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(kill %1)",
+      "Bash(curl -s http://localhost:3000/api/auth/me)",
+      "Bash(npm --version)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000/perfil)",
+      "Bash(curl -s http://localhost:3000/api/auth/stats -H \"Authorization: Bearer notoken\")",
+      "Bash(pkill -f \"node --watch server.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)",
+      "Bash(curl *)",
+      "Bash(sqlite3 --version)",
+      "Bash(sqlite3 *)"
+    ]
+  }
+}

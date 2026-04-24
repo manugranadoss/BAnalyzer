@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Favoritos · BAnalyzer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/favoritos.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav"></nav>
+      </div>
+    </header>
+
+    <main class="fav-page">
+
+      <!-- Loading -->
+      <div id="fav-loading" class="fav-state">
+        <div class="profile-state-spinner" aria-hidden="true"></div>
+        <p class="profile-state-text">Cargando favoritos…</p>
+      </div>
+
+      <!-- Not authenticated -->
+      <div id="fav-no-auth" class="fav-state" hidden>
+        <p class="eyebrow">Acceso restringido</p>
+        <h2 class="profile-state-heading">Inicia sesión para ver tus favoritos</h2>
+        <p class="profile-state-sub">Guarda anuncios analizados y organízalos en listas.</p>
+        <button class="btn-solid" id="fav-login-btn">Iniciar sesión</button>
+      </div>
+
+      <!-- Empty (authenticated but 0 favorites) -->
+      <div id="fav-empty" class="fav-state" hidden>
+        <div class="fav-empty-icon">📌</div>
+        <h2 class="fav-empty-title">Aún no tienes favoritos</h2>
+        <p class="fav-empty-sub">Analiza un anuncio y pulsa "Guardar en favoritos" para empezar a construir tu biblioteca.</p>
+        <a href="/app" class="btn-solid">Analizar un anuncio</a>
+      </div>
+
+      <!-- Main content -->
+      <div id="fav-content" class="fav-layout" hidden>
+
+        <!-- Sidebar -->
+        <aside class="fav-sidebar">
+          <button class="fav-nav-item fav-nav-item--active" id="nav-all" data-list="">
+            <span class="fav-nav-emoji">📋</span>
+            <span class="fav-nav-name">Todos los favoritos</span>
+            <span id="nav-all-count" class="fav-nav-count">0</span>
+          </button>
+
+          <div class="fav-sidebar-section" id="lists-section" hidden>
+            <p class="fav-sidebar-label">Mis listas</p>
+            <div id="lists-nav"></div>
+          </div>
+
+          <button class="fav-new-list-btn" id="new-list-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nueva lista
+          </button>
+        </aside>
+
+        <!-- Main -->
+        <div class="fav-main">
+          <div class="fav-toolbar">
+            <h2 class="fav-toolbar-title" id="fav-toolbar-title">Todos los favoritos</h2>
+            <div class="fav-toolbar-right">
+              <input type="search" id="fav-search" class="fav-search" placeholder="Buscar…" autocomplete="off" />
+              <select id="fav-sort" class="fav-sort">
+                <option value="date_desc">Más recientes</option>
+                <option value="date_asc">Más antiguos</option>
+                <option value="score_desc">Mayor puntuación</option>
+                <option value="profit_desc">Mayor beneficio</option>
+                <option value="price_asc">Menor precio</option>
+                <option value="price_desc">Mayor precio</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fav-grid" class="fav-grid"></div>
+
+          <p id="fav-no-results" class="fav-no-results" hidden>
+            No hay favoritos que coincidan con tu búsqueda.
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ── New / edit list modal ─────────────────────────────────────────── -->
+    <div id="list-modal" class="auth-modal-backdrop" hidden>
+      <div class="auth-modal">
+        <button class="auth-modal-close" id="list-modal-close">✕</button>
+        <p class="eyebrow" id="list-modal-eyebrow">Nueva lista</p>
+        <h2 class="auth-title" id="list-modal-title">Crear lista</h2>
+        <form id="list-form" class="auth-form" novalidate>
+          <label class="auth-label">
+            Nombre
+            <input type="text" name="name" id="list-name" class="auth-input"
+              placeholder="Ej: iPhones, Ropa de verano…" required maxlength="40" />
+          </label>
+          <div class="auth-label">
+            Emoji
+            <div id="emoji-picker" class="emoji-picker"></div>
+          </div>
+          <div class="auth-label">
+            Color
+            <div id="color-picker" class="color-picker"></div>
+          </div>
+          <p id="list-form-error" class="auth-error" hidden></p>
+          <button type="submit" class="auth-submit" id="list-form-btn">Crear lista</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Edit favorite modal ───────────────────────────────────────────── -->
+    <div id="edit-modal" class="auth-modal-backdrop" hidden>
+      <div class="auth-modal edit-fav-modal">
+        <button class="auth-modal-close" id="edit-modal-close">✕</button>
+        <p class="eyebrow">Personalizar favorito</p>
+        <h2 class="auth-title edit-modal-name" id="edit-modal-name"></h2>
+        <form id="edit-form" class="auth-form" novalidate>
+          <label class="auth-label">
+            Nota personal
+            <textarea name="notes" id="edit-notes" class="auth-input fav-textarea"
+              placeholder="Añade tus observaciones, condiciones del artículo…" rows="3"></textarea>
+          </label>
+          <label class="auth-label">
+            Estado
+            <select name="status" id="edit-status" class="auth-input">
+              <option value="saved">💾 Guardado</option>
+              <option value="to_buy">🛒 Por comprar</option>
+              <option value="bought">✅ Comprado</option>
+              <option value="discarded">❌ Descartado</option>
+            </select>
+          </label>
+          <div class="auth-label">
+            Listas
+            <div id="edit-lists-checks" class="edit-lists-checks"></div>
+          </div>
+          <p id="edit-form-error" class="auth-error" hidden></p>
+          <button type="submit" class="auth-submit">Guardar cambios</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app/helpers.js"></script>
+    <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+    <script src="app/favoritos.js"></script>
+  </body>
+</html>

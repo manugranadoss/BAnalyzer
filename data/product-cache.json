@@ -1,0 +1,151 @@
+{
+  "entries": [
+    {
+      "id": "2f6ef6e8-89e3-4d5a-8e31-417d34cdd02c",
+      "variants": [
+        "oneplus nord 4 256gb 12gb 12gb"
+      ],
+      "vector": {
+        "256": 1,
+        " on": 1,
+        "one": 1,
+        "nep": 1,
+        "epl": 1,
+        "plu": 1,
+        "lus": 1,
+        "us ": 1,
+        "s n": 1,
+        " no": 1,
+        "nor": 1,
+        "ord": 1,
+        "rd ": 1,
+        "d 4": 1,
+        " 4 ": 1,
+        "4 2": 1,
+        " 25": 1,
+        "56g": 1,
+        "6gb": 1,
+        "gb ": 3,
+        "b 1": 2,
+        " 12": 2,
+        "12g": 2,
+        "2gb": 2
+      },
+      "productInfo": {
+        "product": "oneplus nord 4 256gb 12gb 12gb",
+        "model": null,
+        "category": null,
+        "searchQuery": "oneplus nord 4 256gb 12gb 12gb",
+        "confidence": "low",
+        "visuallyVerified": false,
+        "titleMatchesPhoto": null,
+        "notes": "Error en verificación visual",
+        "cacheHit": false
+      },
+      "hitCount": 1,
+      "createdAt": "2026-04-19T11:17:29.061Z"
+    },
+    {
+      "id": "c9a32c69-b587-43fd-b2fc-104e785a3542",
+      "variants": [
+        "consola playstation 5"
+      ],
+      "vector": {
+        " co": 1,
+        "con": 1,
+        "ons": 1,
+        "nso": 1,
+        "sol": 1,
+        "ola": 1,
+        "la ": 1,
+        "a p": 1,
+        " pl": 1,
+        "pla": 1,
+        "lay": 1,
+        "ays": 1,
+        "yst": 1,
+        "sta": 1,
+        "tat": 1,
+        "ati": 1,
+        "tio": 1,
+        "ion": 1,
+        "on ": 1,
+        "n 5": 1,
+        " 5 ": 1
+      },
+      "productInfo": {
+        "product": "consola playstation 5",
+        "model": null,
+        "category": null,
+        "searchQuery": "consola playstation 5",
+        "confidence": "low",
+        "visuallyVerified": false,
+        "titleMatchesPhoto": null,
+        "notes": "Error en verificación visual",
+        "cacheHit": false
+      },
+      "hitCount": 1,
+      "createdAt": "2026-04-19T17:46:26.067Z"
+    },
+    {
+      "id": "b07dc88d-f9e6-4af0-ab9b-d7c35f0e303d",
+      "variants": [
+        "nintendo switch oled blanca y amarilla"
+      ],
+      "vector": {
+        " ni": 1,
+        "nin": 1,
+        "int": 1,
+        "nte": 1,
+        "ten": 1,
+        "end": 1,
+        "ndo": 1,
+        "do ": 1,
+        "o s": 1,
+        " sw": 1,
+        "swi": 1,
+        "wit": 1,
+        "itc": 1,
+        "tch": 1,
+        "ch ": 1,
+        "h o": 1,
+        " ol": 1,
+        "ole": 1,
+        "led": 1,
+        "ed ": 1,
+        "d b": 1,
+        " bl": 1,
+        "bla": 1,
+        "lan": 1,
+        "anc": 1,
+        "nca": 1,
+        "ca ": 1,
+        "a y": 1,
+        " y ": 1,
+        "y a": 1,
+        " am": 1,
+        "ama": 1,
+        "mar": 1,
+        "ari": 1,
+        "ril": 1,
+        "ill": 1,
+        "lla": 1,
+        "la ": 1
+      },
+      "productInfo": {
+        "product": "nintendo switch oled blanca y amarilla",
+        "model": null,
+        "modelSource": "unknown",
+        "category": null,
+        "searchQuery": "nintendo switch oled blanca y amarilla",
+        "confidence": "low",
+        "visuallyVerified": false,
+        "titleMatchesPhoto": null,
+        "notes": "Error en verificación visual",
+        "cacheHit": false
+      },
+      "hitCount": 1,
+      "createdAt": "2026-04-19T18:06:44.929Z"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAnalyzer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/cards.css" />
+    <link rel="stylesheet" href="styles/comps.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav">
+          <!-- Populated by auth.js -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+    <section id="hero-section" class="hero-section">
+      <div class="hero-inner">
+        <p class="eyebrow">Resale intelligence</p>
+        <h1>Una URL.<br />Un veredicto claro.</h1>
+        <p class="hero-sub">
+          Pega un anuncio de Wallapop, Vinted o Milanuncios y obtén análisis
+          de precio, comparables en tiempo real e índice de oportunidad con IA.
+        </p>
+
+        <form id="analyzer-form" class="hero-form">
+          <label class="sr-only" for="listing-url">URL del anuncio</label>
+          <div class="hero-input-row">
+            <input id="listing-url" name="listingUrl" type="url"
+              placeholder="https://es.wallapop.com/item/…" autocomplete="off" />
+            <button id="analyze-button" type="submit">Analizar</button>
+          </div>
+        </form>
+
+        <div class="chip-row">
+          <span class="chip">Wallapop · Vinted · Milanuncios</span>
+          <span class="chip">Comparables en tiempo real</span>
+          <span class="chip">Identificación con IA</span>
+          <span class="chip">Sin datos inventados</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ RESULTS ════════════════════════════════ -->
+    <main id="results-section" class="results-section" hidden>
+
+      <!-- Hidden compat stubs for render.js (no visible output) -->
+      <span id="marketplace-pill" hidden></span>
+      <span id="verdict-title"    hidden></span>
+      <span id="product-pill"     hidden></span>
+      <span id="verdict-badge"    hidden></span>
+      <section id="product-id-section" hidden></section>
+
+      <!-- ── Rentabilidad ────────────────────────────────────────────────────── -->
+      <div class="result-group">
+        <header class="section-header">
+          <p class="eyebrow">01 — Rentabilidad</p>
+          <h2 class="section-title">¿Vale la pena comprarlo?</h2>
+          <p class="section-desc">Índice de oportunidad calculado a partir del precio pedido, el precio medio del mercado y la fiabilidad del vendedor.</p>
+        </header>
+
+        <section class="result-block">
+          <div class="score-metrics-row">
+            <div class="card score-card">
+              <p class="card-kicker">Índice de oportunidad</p>
+              <div class="score-ring-wrap">
+                <div class="score-ring" id="score-ring">
+                  <span id="score-value">--</span>
+                  <small>/100</small>
+                </div>
+              </div>
+              <span id="confidence-pill" class="pill pill-muted mt-1">Pendiente</span>
+              <p id="summary-line" class="score-summary">
+                Analiza un anuncio para ver el veredicto.
+              </p>
+            </div>
+
+            <div class="card">
+              <p class="card-kicker">Métricas clave</p>
+              <div class="kpi-grid">
+                <div class="kpi kpi-highlight">
+                  <span class="kpi-label">Precio del anuncio</span>
+                  <strong id="visual-price" class="kpi-value">--</strong>
+                </div>
+                <div class="kpi kpi-highlight">
+                  <span class="kpi-label">Beneficio estimado</span>
+                  <strong id="profit-value" class="kpi-value">--</strong>
+                  <small id="profit-note" class="kpi-note">--</small>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">ROI estimado</span>
+                  <strong id="roi-value" class="kpi-value">--</strong>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Media mercado</span>
+                  <strong id="avg-sold-value" class="kpi-value">--</strong>
+                  <small id="avg-sold-note" class="kpi-note">--</small>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Último reservado</span>
+                  <strong id="last-sold-value" class="kpi-value">--</strong>
+                  <small id="last-sold-note" class="kpi-note">--</small>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Envío</span>
+                  <strong id="shipping-value" class="kpi-value">--</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ── Precio en el mercado ──────────────────────────────────────────── -->
+      <div class="result-group">
+        <header class="section-header">
+          <p class="eyebrow">02 — Precio</p>
+          <h2 class="section-title">Posición en el mercado</h2>
+          <p class="section-desc">Comparativa visual entre el precio pedido, la media de anuncios reservados y el último precio de venta registrado.</p>
+        </header>
+
+        <section class="result-block">
+          <div class="card">
+            <div class="chart-wrap">
+              <canvas id="price-chart"></canvas>
+            </div>
+            <p id="chart-no-data" class="chart-placeholder">Pendiente de análisis</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ── Comparables ────────────────────────────────────────────────────── -->
+      <div class="result-group">
+        <header class="section-header">
+          <p class="eyebrow">03 — Comparables</p>
+          <h2 class="section-title">Referencias del mercado</h2>
+          <p class="section-desc">Anuncios del mismo producto encontrados en Wallapop. Los reservados son los más fiables para estimar el precio real de venta.</p>
+        </header>
+
+        <section class="result-block">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">Reservados — precio de venta real</p>
+                <h3 class="card-title">Referencias de precio del mercado</h3>
+              </div>
+              <div class="stat-strip">
+                <div class="stat-item">
+                  <span>Media</span>
+                  <strong id="sold-average-stat">--</strong>
+                </div>
+                <div class="stat-item">
+                  <span>Último</span>
+                  <strong id="sold-last-stat">--</strong>
+                </div>
+                <div class="stat-item">
+                  <span>Muestra</span>
+                  <strong id="sold-sample-stat">--</strong>
+                </div>
+              </div>
+            </div>
+            <div id="sold-comps" class="comp-list"></div>
+          </div>
+        </section>
+
+        <section class="result-block">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">Disponibles bajo precio medio</p>
+                <h3 class="card-title">Anuncios activos por debajo del mercado</h3>
+              </div>
+              <span id="available-count-pill" class="pill pill-muted">Pendiente</span>
+            </div>
+            <div id="available-comps" class="comp-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ── Fiabilidad ─────────────────────────────────────────────────────── -->
+      <div class="result-group">
+        <header class="section-header">
+          <p class="eyebrow">04 — Fiabilidad</p>
+          <h2 class="section-title">¿Quién vende y en qué estado?</h2>
+          <p class="section-desc">Puntuación del perfil del vendedor basada en valoraciones, historial de ventas y antigüedad. Señales de calidad extraídas del anuncio.</p>
+        </header>
+
+        <section class="result-block">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Perfil del vendedor</p>
+                  <h3 id="listing-title" class="card-title">--</h3>
+                </div>
+                <strong id="profile-score" class="big-score">--</strong>
+              </div>
+              <p id="profile-caption" class="caption"></p>
+              <dl id="seller-breakdown" class="detail-list"></dl>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Calidad y riesgo</p>
+                  <h3 class="card-title">Señales del anuncio</h3>
+                </div>
+                <strong id="listing-score" class="big-score">--</strong>
+              </div>
+              <p id="listing-caption" class="caption"></p>
+
+              <div class="trust-bars">
+                <div class="trust-bar-row">
+                  <span class="trust-bar-label">Vendedor</span>
+                  <div class="bar-track">
+                    <div id="bar-seller" class="bar-fill bar-fill-teal" style="width:0%"></div>
+                  </div>
+                  <strong id="market-score" class="bar-val">--</strong>
+                </div>
+                <div class="trust-bar-row">
+                  <span class="trust-bar-label">Anuncio</span>
+                  <div class="bar-track">
+                    <div id="bar-listing" class="bar-fill bar-fill-amber" style="width:0%"></div>
+                  </div>
+                  <strong id="bar-listing-val" class="bar-val">--</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Hidden compat stubs -->
+      <span id="category-tag"        hidden></span>
+      <dl   id="listing-breakdown"   hidden></dl>
+      <dl   id="economics-breakdown" hidden></dl>
+      <ul id="reasons-list" hidden></ul>
+      <ul id="flags-list"   hidden></ul>
+
+      <!-- Hidden elements kept for render.js compat -->
+      <span id="visual-name" hidden></span>
+      <span id="market-caption" hidden></span>
+      <span id="repair-title" hidden></span>
+      <span id="repair-summary" hidden></span>
+      <span id="as-is-profit" hidden></span>
+      <span id="fixed-profit" hidden></span>
+
+    </main><!-- /results-section -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app/helpers.js"></script>
+    <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+    <script src="app/ui.js"></script>
+    <script src="app/charts.js"></script>
+    <script src="app/render.js"></script>
+    <script src="app/main.js"></script>
+  </body>
+</html>

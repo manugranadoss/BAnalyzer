@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configuración · BAnalyzer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/configuracion.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav"></nav>
+      </div>
+    </header>
+
+    <main class="config-page">
+
+      <div id="config-loading" class="config-state">
+        <div class="config-spinner" aria-hidden="true"></div>
+        <p class="config-state-text">Cargando configuración…</p>
+      </div>
+
+      <div id="config-no-auth" class="config-state" hidden>
+        <p class="eyebrow">Acceso restringido</p>
+        <h2 class="config-state-heading">Inicia sesión para continuar</h2>
+        <p class="config-state-sub">Necesitas una cuenta para gestionar tu configuración.</p>
+        <button class="btn-solid" id="go-login-btn">Iniciar sesión</button>
+      </div>
+
+      <div id="config-content" class="config-content" hidden>
+
+        <div class="config-breadcrumb">
+          <a href="/app" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Volver al análisis
+          </a>
+        </div>
+
+        <div class="config-layout">
+
+          <!-- Sidebar de navegación -->
+          <aside class="config-sidebar">
+            <nav class="config-nav" aria-label="Secciones">
+              <a class="config-nav-item active" href="#analisis">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                Análisis
+              </a>
+              <a class="config-nav-item" href="#notificaciones">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Notificaciones
+              </a>
+              <a class="config-nav-item" href="#apariencia">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                Apariencia
+              </a>
+              <a class="config-nav-item" href="#privacidad">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Privacidad
+              </a>
+              <a class="config-nav-item" href="#atajos">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8"/><path d="M7 12h2M15 12h2M11 12h2M7 16h10"/></svg>
+                Atajos
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Secciones principales -->
+          <div class="config-sections">
+
+            <!-- 01 Análisis -->
+            <section id="analisis" class="result-group">
+              <header class="section-header">
+                <p class="eyebrow">01 — Análisis</p>
+                <h2 class="section-title">Preferencias de análisis</h2>
+                <p class="section-desc">Elige qué marketplaces analizar, ajusta los umbrales de puntuación y controla qué información aparece en los resultados.</p>
+              </header>
+
+              <div class="card">
+                <p class="card-kicker">Marketplaces habilitados</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Wallapop</span>
+                      <span class="setting-row-desc">Análisis con comparables de precio en tiempo real vía Puppeteer</span>
+                    </div>
+                    <label class="toggle" aria-label="Activar Wallapop">
+                      <input type="checkbox" id="mkt-wallapop" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Vinted</span>
+                      <span class="setting-row-desc">Extracción de datos mediante JSON-LD</span>
+                    </div>
+                    <label class="toggle" aria-label="Activar Vinted">
+                      <input type="checkbox" id="mkt-vinted" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Milanuncios</span>
+                      <span class="setting-row-desc">JSON-LD con fallbacks regex para máxima cobertura</span>
+                    </div>
+                    <label class="toggle" aria-label="Activar Milanuncios">
+                      <input type="checkbox" id="mkt-milanuncios" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">Puntuación y visualización</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Puntuación mínima de interés</span>
+                      <span class="setting-row-desc">Resalta anuncios que superen este umbral de puntuación</span>
+                    </div>
+                    <div class="setting-row-control">
+                      <input type="number" id="min-score" class="auth-input setting-input-sm" min="0" max="100" value="60" />
+                      <span class="setting-unit">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Mostrar gráfico de precios</span>
+                      <span class="setting-row-desc">Activa el gráfico comparativo entre precio pedido, mercado y última venta</span>
+                    </div>
+                    <label class="toggle" aria-label="Mostrar gráfico">
+                      <input type="checkbox" id="show-chart" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Incluir anuncios reservados</span>
+                      <span class="setting-row-desc">Usa artículos marcados como "reservado" para calcular el precio de mercado</span>
+                    </div>
+                    <label class="toggle" aria-label="Incluir reservados">
+                      <input type="checkbox" id="show-reserved" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Máximo de comparables</span>
+                      <span class="setting-row-desc">Número de anuncios similares que se muestran en los resultados</span>
+                    </div>
+                    <div class="setting-row-control">
+                      <select id="max-comps" class="auth-input setting-select">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <button class="auth-submit profile-submit" data-save="analisis">Guardar cambios</button>
+              </div>
+            </section>
+
+            <!-- 02 Notificaciones -->
+            <section id="notificaciones" class="result-group">
+              <header class="section-header">
+                <p class="eyebrow">02 — Notificaciones</p>
+                <h2 class="section-title">Alertas y avisos</h2>
+                <p class="section-desc">Controla cuándo y cómo quieres que BAnalyzer te avise sobre bajadas de precio y nuevas oportunidades.</p>
+              </header>
+
+              <div class="card">
+                <p class="card-kicker">Canales de notificación</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Alertas de precio por email</span>
+                      <span class="setting-row-desc">Recibe un email cuando un artículo guardado baje de precio</span>
+                    </div>
+                    <label class="toggle" aria-label="Alertas por email">
+                      <input type="checkbox" id="notif-email" />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Resumen semanal</span>
+                      <span class="setting-row-desc">Un email los lunes con las mejores oportunidades de la semana anterior</span>
+                    </div>
+                    <label class="toggle" aria-label="Resumen semanal">
+                      <input type="checkbox" id="notif-weekly" />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Notificaciones del navegador</span>
+                      <span class="setting-row-desc">Push notifications mientras navegas, sin necesidad de abrir la app</span>
+                    </div>
+                    <label class="toggle" aria-label="Notificaciones push">
+                      <input type="checkbox" id="notif-push" />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">Frecuencia y umbral</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Agrupar notificaciones</span>
+                      <span class="setting-row-desc">Con qué frecuencia se agrupan y envían las alertas activas</span>
+                    </div>
+                    <select id="notif-freq" class="auth-input setting-select">
+                      <option value="instant">Al momento</option>
+                      <option value="daily">Resumen diario</option>
+                      <option value="weekly">Resumen semanal</option>
+                    </select>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Umbral mínimo para alertar</span>
+                      <span class="setting-row-desc">Solo notificar si el análisis supera esta puntuación</span>
+                    </div>
+                    <div class="setting-row-control">
+                      <input type="number" id="notif-threshold" class="auth-input setting-input-sm" min="0" max="100" value="70" />
+                      <span class="setting-unit">/ 100</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <button class="auth-submit profile-submit" data-save="notificaciones">Guardar cambios</button>
+              </div>
+            </section>
+
+            <!-- 03 Apariencia -->
+            <section id="apariencia" class="result-group">
+              <header class="section-header">
+                <p class="eyebrow">03 — Apariencia</p>
+                <h2 class="section-title">Interfaz</h2>
+                <p class="section-desc">Ajusta el aspecto visual de BAnalyzer a tu gusto y al entorno de trabajo.</p>
+              </header>
+
+              <div class="card">
+                <p class="card-kicker">Tema de color</p>
+                <div class="theme-selector">
+                  <label class="theme-option">
+                    <input type="radio" name="theme" id="theme-system" value="system" checked />
+                    <span class="theme-preview theme-preview--system" aria-hidden="true"></span>
+                    <span class="theme-label">Sistema</span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" id="theme-light" value="light" />
+                    <span class="theme-preview theme-preview--light" aria-hidden="true">
+                      <span class="theme-preview-bar"></span>
+                      <span class="theme-preview-bar theme-preview-bar--short"></span>
+                    </span>
+                    <span class="theme-label">Claro</span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" id="theme-dark" value="dark" />
+                    <span class="theme-preview theme-preview--dark" aria-hidden="true">
+                      <span class="theme-preview-bar"></span>
+                      <span class="theme-preview-bar theme-preview-bar--short"></span>
+                    </span>
+                    <span class="theme-label">Oscuro</span>
+                  </label>
+                </div>
+                <p class="field-hint" style="margin-top:.9rem">El modo oscuro está en desarrollo. Próximamente disponible.</p>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">Densidad de la interfaz</p>
+                <div class="density-selector">
+                  <label class="density-option">
+                    <input type="radio" name="density" value="compact" />
+                    <span class="density-label">
+                      <span class="density-name">Compacta</span>
+                      <span class="density-desc">Mayor cantidad de información visible en pantalla</span>
+                    </span>
+                  </label>
+                  <label class="density-option">
+                    <input type="radio" name="density" value="normal" checked />
+                    <span class="density-label">
+                      <span class="density-name">Normal</span>
+                      <span class="density-desc">Balance entre espacio y legibilidad — recomendado</span>
+                    </span>
+                  </label>
+                  <label class="density-option">
+                    <input type="radio" name="density" value="comfortable" />
+                    <span class="density-label">
+                      <span class="density-name">Cómoda</span>
+                      <span class="density-desc">Más espacio entre elementos, ideal para pantallas grandes</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">Idioma</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Idioma de la interfaz</span>
+                      <span class="setting-row-desc">Idioma en el que se muestran los textos de la aplicación</span>
+                    </div>
+                    <select id="app-lang" class="auth-input setting-select">
+                      <option value="es" selected>Español</option>
+                      <option value="en" disabled>English (próximamente)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <button class="auth-submit profile-submit" data-save="apariencia">Guardar cambios</button>
+              </div>
+            </section>
+
+            <!-- 04 Privacidad -->
+            <section id="privacidad" class="result-group">
+              <header class="section-header">
+                <p class="eyebrow">04 — Privacidad y datos</p>
+                <h2 class="section-title">Tus datos</h2>
+                <p class="section-desc">Controla qué información almacena BAnalyzer y cómo se utiliza. Exporta o elimina tus datos en cualquier momento.</p>
+              </header>
+
+              <div class="card">
+                <p class="card-kicker">Almacenamiento e historial</p>
+                <div class="setting-list">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Guardar historial automáticamente</span>
+                      <span class="setting-row-desc">Almacena cada análisis en tu historial para consultarlo más tarde</span>
+                    </div>
+                    <label class="toggle" aria-label="Historial automático">
+                      <input type="checkbox" id="privacy-history" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Retención del historial</span>
+                      <span class="setting-row-desc">Durante cuánto tiempo conservar los análisis guardados</span>
+                    </div>
+                    <select id="history-retention" class="auth-input setting-select">
+                      <option value="week">1 semana</option>
+                      <option value="month" selected>1 mes</option>
+                      <option value="three-months">3 meses</option>
+                      <option value="forever">Siempre</option>
+                    </select>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <span class="setting-row-label">Análisis de uso anónimo</span>
+                      <span class="setting-row-desc">Comparte datos de uso sin información personal para ayudarnos a mejorar</span>
+                    </div>
+                    <label class="toggle" aria-label="Analytics anónimo">
+                      <input type="checkbox" id="privacy-analytics" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">Exportar y eliminar</p>
+                <div class="export-row">
+                  <div class="export-row-info">
+                    <p class="export-row-title">Descargar mis datos</p>
+                    <p class="export-row-desc">Exporta historial, favoritos y alertas en formato JSON. El archivo se genera al instante.</p>
+                  </div>
+                  <button class="btn-ghost" id="export-data-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Exportar
+                  </button>
+                </div>
+                <div class="export-row export-row--divided">
+                  <div class="export-row-info">
+                    <p class="export-row-title">Borrar historial de análisis</p>
+                    <p class="export-row-desc">Elimina permanentemente todos los análisis guardados. Los favoritos y alertas no se ven afectados.</p>
+                  </div>
+                  <button class="btn-danger" id="clear-history-btn">Borrar</button>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <button class="auth-submit profile-submit" data-save="privacidad">Guardar cambios</button>
+              </div>
+            </section>
+
+            <!-- 05 Atajos de teclado -->
+            <section id="atajos" class="result-group">
+              <header class="section-header">
+                <p class="eyebrow">05 — Atajos de teclado</p>
+                <h2 class="section-title">Atajos</h2>
+                <p class="section-desc">Comandos rápidos para navegar y usar BAnalyzer sin tocar el ratón.</p>
+              </header>
+
+              <div class="card">
+                <p class="card-kicker">Navegación global</p>
+                <div class="shortcut-list">
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Ir al análisis</span>
+                    <div class="shortcut-keys"><kbd>G</kbd><kbd>A</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Ver favoritos</span>
+                    <div class="shortcut-keys"><kbd>G</kbd><kbd>F</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Abrir historial</span>
+                    <div class="shortcut-keys"><kbd>G</kbd><kbd>H</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Ir a configuración</span>
+                    <div class="shortcut-keys"><kbd>G</kbd><kbd>C</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Cerrar panel lateral</span>
+                    <div class="shortcut-keys"><kbd>Esc</kbd></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-kicker">En la página de análisis</p>
+                <div class="shortcut-list">
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Enfocar campo de URL</span>
+                    <div class="shortcut-keys"><kbd>/</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Guardar en favoritos</span>
+                    <div class="shortcut-keys"><kbd>S</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Abrir alertas de precio</span>
+                    <div class="shortcut-keys"><kbd>A</kbd></div>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action">Lanzar nuevo análisis</span>
+                    <div class="shortcut-keys"><kbd>⌘</kbd><kbd>↵</kbd></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="config-tip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                En Mac, <kbd>⌘</kbd> es Command. En Windows y Linux usa <kbd>Ctrl</kbd> en su lugar.
+              </div>
+            </section>
+
+          </div><!-- /.config-sections -->
+        </div><!-- /.config-layout -->
+
+      </div><!-- /#config-content -->
+    </main>
+
+    <!-- Toast -->
+    <div id="config-toast" class="profile-toast" hidden aria-live="polite"></div>
+
+    <script src="app/helpers.js"></script>
+    <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+    <script src="app/configuracion.js"></script>
+  </body>
+</html>

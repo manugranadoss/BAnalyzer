@@ -1,0 +1,138 @@
+/* ═══════════════════════════ HEADER (landing overrides) ═══════════════════ */
+/* Widen the header container for the landing's full-width layout */
+.header-inner { max-width: 1100px; }
+
+/* ═══════════════════════════ HERO ═════════════════════════════════════════ */
+.land-hero {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100vh - var(--header-h));
+  padding: 6rem 1.5rem 5rem;
+  background: var(--bg);
+}
+
+.land-hero-inner {
+  max-width: 720px; width: 100%; text-align: center;
+}
+
+.land-title {
+  font-size: clamp(4rem, 14vw, 9rem);
+  font-weight: 800; letter-spacing: -.06em; line-height: .9;
+  color: var(--ink);
+  margin-bottom: .4em;
+}
+
+.land-tagline {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 700; letter-spacing: -.035em; line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+}
+
+.land-desc {
+  font-size: 1.05rem; line-height: 1.75;
+  color: var(--muted);
+  max-width: 560px; margin: 0 auto 2.5rem;
+}
+
+/* CTA button */
+.btn-cta {
+  display: inline-flex; align-items: center;
+  padding: .85rem 2.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent); font-size: 1rem; font-weight: 700;
+  letter-spacing: -.015em;
+  transition: opacity 150ms, transform 120ms;
+  margin-bottom: 2.5rem;
+}
+.btn-cta:hover { opacity: .82; transform: translateY(-1px); }
+.btn-cta:active { transform: translateY(0); }
+
+.land-chips { justify-content: center; }
+
+/* ═══════════════════════════ FEATURES ════════════════════════════════════ */
+.land-features {
+  background: var(--surface-dim);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 5rem 1.5rem;
+}
+
+.land-features-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.75rem;
+}
+
+.feature-icon {
+  font-size: 1.75rem; line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: .6rem;
+}
+
+.feature-card p {
+  font-size: .88rem; line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ═══════════════════════════ BOTTOM CTA ══════════════════════════════════ */
+.land-cta-section {
+  padding: 6rem 1.5rem;
+  text-align: center;
+  background: var(--bg);
+}
+
+.land-cta-inner {
+  max-width: 560px; margin: 0 auto;
+}
+
+.land-cta-inner h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: -.04em; line-height: 1.1;
+  margin-bottom: .9rem;
+}
+
+.land-cta-inner p {
+  font-size: 1rem; color: var(--muted);
+  margin-bottom: 2rem; line-height: 1.6;
+}
+
+/* ═══════════════════════════ FOOTER ══════════════════════════════════════ */
+.land-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 2rem;
+}
+
+.land-footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+
+.land-footer-copy {
+  font-size: .8rem; color: var(--faint);
+}
+
+/* ═══════════════════════════ RESPONSIVE ══════════════════════════════════ */
+@media (max-width: 500px) {
+  .header-nav .btn-ghost { display: none; }
+
+  .land-hero { padding: 4rem 1.25rem 3.5rem; }
+
+  .land-features-inner { grid-template-columns: 1fr; }
+
+  .land-footer-inner { justify-content: center; text-align: center; }
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad · BAnalyzer</title>
+    <meta name="description" content="Política de privacidad de BAnalyzer. Cómo tratamos tus datos personales de acuerdo con el RGPD y la LOPDGDD." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/landing.css" />
+    <link rel="stylesheet" href="styles/legal.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner" style="max-width:1100px">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav">
+          <!-- Populated by auth.js -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════ CONTENIDO LEGAL ═══════════════════════════ -->
+    <main class="legal-page">
+      <div class="legal-inner">
+
+        <!-- Cabecera -->
+        <div class="legal-header">
+          <p class="legal-eyebrow">Documento legal · RGPD · LOPDGDD · LSSI</p>
+          <h1 class="legal-title">Política de Privacidad</h1>
+          <div class="legal-meta">
+            <span>Última actualización: <strong>24 de abril de 2026</strong></span>
+            <span>Versión: <strong>1.0</strong></span>
+          </div>
+        </div>
+
+        <!-- Índice -->
+        <nav class="legal-toc" aria-label="Índice de contenidos">
+          <p class="legal-toc-title">Índice</p>
+          <ol>
+            <li><a href="#responsable">Responsable del tratamiento</a></li>
+            <li><a href="#datos">Datos personales que tratamos</a></li>
+            <li><a href="#finalidades">Finalidades y base jurídica</a></li>
+            <li><a href="#conservacion">Conservación de los datos</a></li>
+            <li><a href="#destinatarios">Destinatarios y transferencias internacionales</a></li>
+            <li><a href="#derechos">Tus derechos</a></li>
+            <li><a href="#almacenamiento">Almacenamiento local y cookies técnicas</a></li>
+            <li><a href="#seguridad">Seguridad de los datos</a></li>
+            <li><a href="#menores">Menores de edad</a></li>
+            <li><a href="#modificaciones">Modificaciones de esta política</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ol>
+        </nav>
+
+        <!-- ── 1. Responsable del tratamiento ─────────────────────────────── -->
+        <section class="legal-section" id="responsable">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">1</span>
+            Responsable del tratamiento
+          </h2>
+          <div class="legal-prose">
+            <p>
+              El responsable del tratamiento de los datos personales recabados a través de
+              <strong>BAnalyzer</strong> (en adelante, «el Servicio») es:
+            </p>
+            <ul>
+              <li><strong>Titular:</strong> Manuel Granados Sánchez</li>
+              <li><strong>Correo electrónico de contacto:</strong> <a href="mailto:manugranadossanchez@gmail.com">manugranadossanchez@gmail.com</a></li>
+              <li><strong>Ámbito de actividad:</strong> Servicio de análisis de anuncios de segunda mano (Wallapop, Vinted, Milanuncios)</li>
+            </ul>
+            <p>
+              El Servicio opera bajo la normativa española y europea de protección de datos,
+              en particular el <strong>Reglamento (UE) 2016/679</strong> (RGPD), la
+              <strong>Ley Orgánica 3/2018</strong> de Protección de Datos Personales y garantía
+              de los derechos digitales (LOPDGDD) y la <strong>Ley 34/2002</strong> de Servicios
+              de la Sociedad de la Información (LSSI).
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 2. Datos personales que tratamos ───────────────────────────── -->
+        <section class="legal-section" id="datos">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">2</span>
+            Datos personales que tratamos
+          </h2>
+          <div class="legal-prose">
+            <p>Tratamos únicamente los datos estrictamente necesarios para prestar el Servicio:</p>
+          </div>
+
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>Datos concretos</th>
+                  <th>Origen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Datos de cuenta</strong></td>
+                  <td>Nombre de usuario, dirección de correo electrónico, contraseña (almacenada con hash bcrypt, nunca en texto plano), URL de avatar (opcional)</td>
+                  <td>Facilitados por el usuario al registrarse</td>
+                </tr>
+                <tr>
+                  <td><strong>Datos de uso del Servicio</strong></td>
+                  <td>Historial de análisis (URLs analizadas, puntuaciones, resultados), favoritos guardados y listas personales, alertas de precio configuradas</td>
+                  <td>Generados por el usuario al utilizar el Servicio</td>
+                </tr>
+                <tr>
+                  <td><strong>Datos técnicos</strong></td>
+                  <td>Dirección IP, marcas de tiempo de las peticiones (empleados exclusivamente para control de uso abusivo mediante rate limiting)</td>
+                  <td>Recopilados automáticamente con cada petición al servidor</td>
+                </tr>
+                <tr>
+                  <td><strong>Preferencias de la aplicación</strong></td>
+                  <td>Tema visual, idioma, ajustes de análisis, preferencias de notificación</td>
+                  <td>Almacenados localmente en el navegador del usuario (localStorage)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="legal-prose">
+            <p>
+              <strong>No recabamos</strong> datos especialmente protegidos (categorías especiales
+              del art. 9 RGPD), datos de localización, datos de pago ni información sobre
+              menores. No realizamos elaboración de perfiles ni toma de decisiones automatizadas
+              con efectos jurídicos sobre los usuarios.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 3. Finalidades y base jurídica ─────────────────────────────── -->
+        <section class="legal-section" id="finalidades">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">3</span>
+            Finalidades y base jurídica del tratamiento
+          </h2>
+
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Finalidad</th>
+                  <th>Base jurídica (art. 6 RGPD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Crear y gestionar tu cuenta de usuario, permitirte iniciar sesión y acceder a tus datos</td>
+                  <td>Ejecución de un contrato — art. 6.1.b RGPD</td>
+                </tr>
+                <tr>
+                  <td>Prestar el Servicio: analizar URLs, calcular comparables, generar puntuaciones de oportunidad</td>
+                  <td>Ejecución de un contrato — art. 6.1.b RGPD</td>
+                </tr>
+                <tr>
+                  <td>Guardar tu historial de análisis, favoritos, listas y alertas de precio</td>
+                  <td>Ejecución de un contrato — art. 6.1.b RGPD</td>
+                </tr>
+                <tr>
+                  <td>Controlar el uso abusivo del Servicio mediante rate limiting basado en IP</td>
+                  <td>Interés legítimo — art. 6.1.f RGPD (garantizar la disponibilidad y seguridad del Servicio)</td>
+                </tr>
+                <tr>
+                  <td>Enviarte notificaciones de alerta de precio (si las activas)</td>
+                  <td>Consentimiento explícito — art. 6.1.a RGPD (puedes revocarlos en cualquier momento desde Configuración)</td>
+                </tr>
+                <tr>
+                  <td>Cumplir obligaciones legales aplicables</td>
+                  <td>Cumplimiento de obligación legal — art. 6.1.c RGPD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── 4. Conservación ─────────────────────────────────────────────── -->
+        <section class="legal-section" id="conservacion">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">4</span>
+            Conservación de los datos
+          </h2>
+          <div class="legal-prose">
+            <p>Conservamos tus datos durante el tiempo estrictamente necesario para cada finalidad:</p>
+            <ul>
+              <li><strong>Datos de cuenta y uso del Servicio:</strong> mientras tu cuenta esté activa. Si eliminas tu cuenta, los datos se suprimen de forma permanente en un plazo máximo de <strong>30 días</strong>.</li>
+              <li><strong>Direcciones IP para rate limiting:</strong> se conservan en memoria volátil del servidor y se descartan automáticamente transcurrida la ventana de control (generalmente 15 minutos).</li>
+              <li><strong>Preferencias locales:</strong> residen en el localStorage de tu navegador y puedes eliminarlas en cualquier momento borrando los datos del sitio desde tu navegador.</li>
+            </ul>
+            <p>
+              Transcurridos los plazos indicados, los datos se suprimirán o anonimizarán de forma
+              irreversible, salvo que exista obligación legal de conservarlos durante un período
+              superior (p.&nbsp;ej., obligaciones fiscales o contables, si fueran de aplicación).
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 5. Destinatarios ────────────────────────────────────────────── -->
+        <section class="legal-section" id="destinatarios">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">5</span>
+            Destinatarios y transferencias internacionales
+          </h2>
+          <div class="legal-prose">
+            <p>
+              <strong>No cedemos ni vendemos tus datos personales a terceros</strong> con fines
+              comerciales o publicitarios.
+            </p>
+            <p>
+              Para el funcionamiento técnico del Servicio, participan los siguientes encargados
+              del tratamiento, con los que contamos con las garantías jurídicas adecuadas:
+            </p>
+            <ul>
+              <li>
+                <strong>Proveedor de infraestructura (alojamiento):</strong> el servidor donde
+                se ejecuta BAnalyzer. Los datos se procesan en el territorio donde esté alojado
+                dicho servidor.
+              </li>
+              <li>
+                <strong>Google Fonts:</strong> la página web carga tipografías desde los servidores
+                de Google (fonts.googleapis.com). Esta petición puede transmitir tu dirección IP
+                a Google LLC (EE.&nbsp;UU.), amparada por las Cláusulas Contractuales Tipo
+                aprobadas por la Comisión Europea. Consulta la
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.
+              </li>
+            </ul>
+            <p>
+              Más allá de lo anterior, no se realizan transferencias internacionales de datos.
+              Los datos de cuenta, historial y favoritos <strong>no salen de los servidores del
+              Servicio</strong>.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 6. Tus derechos ─────────────────────────────────────────────── -->
+        <section class="legal-section" id="derechos">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">6</span>
+            Tus derechos
+          </h2>
+          <div class="legal-prose">
+            <p>
+              De conformidad con el RGPD y la LOPDGDD, puedes ejercer en cualquier momento
+              los siguientes derechos:
+            </p>
+          </div>
+
+          <div class="legal-rights-grid">
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">👁️</div>
+              <p class="legal-right-card-title">Acceso</p>
+              <p class="legal-right-card-desc">Obtener confirmación de si tratamos tus datos y una copia de los mismos.</p>
+            </div>
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">✏️</div>
+              <p class="legal-right-card-title">Rectificación</p>
+              <p class="legal-right-card-desc">Corregir datos inexactos o incompletos. Puedes hacerlo directamente en tu perfil.</p>
+            </div>
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">🗑️</div>
+              <p class="legal-right-card-title">Supresión</p>
+              <p class="legal-right-card-desc">Solicitar la eliminación de tus datos («derecho al olvido»), incluyendo el borrado completo de tu cuenta.</p>
+            </div>
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">⏸️</div>
+              <p class="legal-right-card-title">Limitación</p>
+              <p class="legal-right-card-desc">Solicitar la suspensión del tratamiento mientras se resuelve una reclamación.</p>
+            </div>
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">📦</div>
+              <p class="legal-right-card-title">Portabilidad</p>
+              <p class="legal-right-card-desc">Recibir tus datos en formato estructurado y legible (JSON). Disponible desde Configuración → Exportar datos.</p>
+            </div>
+            <div class="legal-right-card">
+              <div class="legal-right-card-icon">🚫</div>
+              <p class="legal-right-card-title">Oposición</p>
+              <p class="legal-right-card-desc">Oponerte al tratamiento basado en interés legítimo, incluido el uso de tu IP para rate limiting.</p>
+            </div>
+          </div>
+
+          <div class="legal-prose">
+            <p style="margin-top:1.25rem">
+              Para ejercer cualquiera de estos derechos, escríbenos a
+              <a href="mailto:manugranadossanchez@gmail.com"><strong>manugranadossanchez@gmail.com</strong></a>
+              indicando el derecho que deseas ejercer y aportando una copia de tu documento de
+              identidad para verificar tu identidad. Responderemos en el plazo máximo de
+              <strong>un mes</strong> (prorrogable en casos complejos, con notificación previa).
+            </p>
+            <p>
+              Si consideras que el tratamiento de tus datos no se ajusta a la normativa vigente,
+              tienes derecho a presentar una reclamación ante la
+              <strong>Agencia Española de Protección de Datos (AEPD)</strong>:
+              <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>,
+              C/ Jorge Juan, 6, 28001 Madrid.
+            </p>
+          </div>
+
+          <div class="legal-info-box">
+            <span class="legal-info-box-icon">💡</span>
+            <span>
+              Muchos de tus derechos puedes ejercerlos <strong>directamente desde la aplicación</strong>:
+              editar tu perfil (rectificación), exportar tus datos en JSON (portabilidad) y
+              eliminar tu cuenta (supresión) están disponibles en
+              <a href="/perfil"><strong>Mi perfil</strong></a> y en
+              <a href="/configuracion"><strong>Configuración</strong></a>.
+            </span>
+          </div>
+        </section>
+
+        <!-- ── 7. Almacenamiento local y cookies ───────────────────────────── -->
+        <section class="legal-section" id="almacenamiento">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">7</span>
+            Almacenamiento local y cookies técnicas
+          </h2>
+          <div class="legal-prose">
+            <p>
+              BAnalyzer <strong>no utiliza cookies de seguimiento, publicidad ni analítica</strong>.
+              El Servicio emplea exclusivamente:
+            </p>
+            <ul>
+              <li>
+                <strong>localStorage</strong> (almacenamiento local del navegador, no es una cookie):
+                para guardar el token de sesión (<code>banalyzer_token</code>), los datos del
+                usuario en caché (<code>banalyzer_user</code>) y las preferencias de la
+                aplicación (<code>banalyzer_settings</code>). Estos datos permanecen en tu
+                dispositivo y no se transmiten automáticamente al servidor en cada petición;
+                solo se envían cuando la aplicación los necesita explícitamente.
+              </li>
+              <li>
+                <strong>Cookies de sesión técnicas</strong> (si el navegador las genera
+                implícitamente): de carácter estrictamente necesario para el funcionamiento
+                del Servicio, exentas de consentimiento según el art. 22.2 LSSI y la guía
+                de cookies de la AEPD.
+              </li>
+            </ul>
+            <p>
+              Puedes eliminar estos datos en cualquier momento desde los ajustes de tu
+              navegador (opción «Borrar datos del sitio» o equivalente).
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 8. Seguridad ────────────────────────────────────────────────── -->
+        <section class="legal-section" id="seguridad">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">8</span>
+            Seguridad de los datos
+          </h2>
+          <div class="legal-prose">
+            <p>
+              Aplicamos medidas técnicas y organizativas apropiadas para garantizar un nivel
+              de seguridad adecuado al riesgo, de conformidad con el art. 32 RGPD:
+            </p>
+            <ul>
+              <li>Las contraseñas se almacenan siempre con <strong>hash bcrypt</strong>; nunca en texto plano.</li>
+              <li>Las comunicaciones entre el navegador y el servidor se realizan mediante <strong>HTTPS</strong> (en entornos de producción).</li>
+              <li>El acceso a los datos requiere autenticación mediante <strong>token JWT</strong> firmado.</li>
+              <li>Se aplican controles de <strong>rate limiting</strong> para prevenir ataques de fuerza bruta y abuso del Servicio.</li>
+              <li>Los endpoints de la API validan y sanean todas las entradas para prevenir inyección SQL y XSS.</li>
+            </ul>
+            <p>
+              En caso de detectar una brecha de seguridad que suponga un riesgo para tus
+              derechos y libertades, te notificaremos sin dilación indebida y, si la normativa
+              lo exige, también lo comunicaremos a la AEPD en el plazo de 72 horas.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 9. Menores ──────────────────────────────────────────────────── -->
+        <section class="legal-section" id="menores">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">9</span>
+            Menores de edad
+          </h2>
+          <div class="legal-prose">
+            <p>
+              BAnalyzer está dirigido a personas <strong>mayores de 14 años</strong>, conforme
+              al art. 7 LOPDGDD. No recabamos conscientemente datos de menores de esa edad.
+              Si tienes conocimiento de que un menor ha facilitado datos personales sin
+              consentimiento parental, comunícanoslo a
+              <a href="mailto:manugranadossanchez@gmail.com">manugranadossanchez@gmail.com</a>
+              y procederemos a eliminarlos de forma inmediata.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 10. Modificaciones ──────────────────────────────────────────── -->
+        <section class="legal-section" id="modificaciones">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">10</span>
+            Modificaciones de esta política
+          </h2>
+          <div class="legal-prose">
+            <p>
+              Podemos actualizar esta Política de Privacidad para reflejar cambios normativos,
+              nuevas funcionalidades del Servicio o mejoras en nuestras prácticas de privacidad.
+              Cuando lo hagamos:
+            </p>
+            <ul>
+              <li>Actualizaremos la <strong>fecha de última revisión</strong> en la cabecera de esta página.</li>
+              <li>Si los cambios son materiales, te lo notificaremos por correo electrónico con al menos <strong>15 días de antelación</strong>.</li>
+              <li>El uso continuado del Servicio tras la entrada en vigor de la nueva versión implica la aceptación de los cambios.</li>
+            </ul>
+            <p>
+              Te recomendamos revisar periódicamente esta página. Puedes acceder siempre a la
+              versión vigente a través del enlace del pie de página.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 11. Contacto ────────────────────────────────────────────────── -->
+        <section class="legal-section" id="contacto">
+          <h2 class="legal-section-title">
+            <span class="legal-section-num" aria-hidden="true">11</span>
+            Contacto
+          </h2>
+          <div class="legal-prose">
+            <p>
+              Para cualquier consulta, solicitud de ejercicio de derechos o reclamación
+              relacionada con el tratamiento de tus datos personales, puedes contactar con
+              el responsable del tratamiento a través de los siguientes medios:
+            </p>
+          </div>
+
+          <div class="legal-contact-card">
+            <div class="legal-contact-card-text">
+              <p class="legal-contact-card-title">Manuel Granados Sánchez · BAnalyzer</p>
+              <p>Responsable del tratamiento de datos personales</p>
+            </div>
+            <a href="mailto:manugranadossanchez@gmail.com" class="btn-solid">
+              Escribir un correo
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ══════════════════════════════ FOOTER ════════════════════════════════ -->
+    <footer class="land-footer">
+      <div class="land-footer-inner">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <p class="land-footer-copy">© 2026 BAnalyzer. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+  </body>
+</html>

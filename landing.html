@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAnalyzer — Inteligencia de reventa</title>
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/landing.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-dot"></span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav">
+          <!-- Populated by auth.js -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+    <section class="land-hero">
+      <div class="land-hero-inner">
+        <p class="eyebrow">Resale intelligence · Wallapop · Vinted · Milanuncios</p>
+        <h1 class="land-title">BAnalyzer</h1>
+        <p class="land-tagline">Una URL.<br />Un veredicto claro.</p>
+        <p class="land-desc">
+          Pega cualquier anuncio de segunda mano y obtén al instante comparables
+          de precio en tiempo real, índice de oportunidad con IA y un análisis
+          completo del vendedor. Sin datos inventados, sin suposiciones.
+        </p>
+        <a href="/app" class="btn-cta">Analizar un anuncio</a>
+        <div class="chip-row land-chips">
+          <span class="chip">Wallapop · Vinted · Milanuncios</span>
+          <span class="chip">Comparables en tiempo real</span>
+          <span class="chip">Análisis con IA</span>
+          <span class="chip">Sin datos inventados</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ FEATURES ═══════════════════════════════ -->
+    <section class="land-features">
+      <div class="land-features-inner">
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Análisis instantáneo</h3>
+          <p>Pega la URL y en segundos tienes precio, comparables y un índice de oportunidad del 0 al 100.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Comparables reales</h3>
+          <p>Buscamos anuncios reservados en el mercado para darte referencias de precio reales, no estimaciones.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Perfil del vendedor</h3>
+          <p>Puntuamos la fiabilidad del vendedor y detectamos señales de riesgo antes de que contactes.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💶</div>
+          <h3>Rentabilidad estimada</h3>
+          <p>Calcula automáticamente el beneficio y ROI potencial de cada anuncio para que inviertas mejor.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ CTA FINAL ═══════════════════════════ -->
+    <section class="land-cta-section">
+      <div class="land-cta-inner">
+        <h2>¿Listo para encontrar la mejor oferta?</h2>
+        <p>Analiza tu primer anuncio ahora mismo, gratis.</p>
+        <a href="/app" class="btn-cta">Empezar gratis</a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ FOOTER ════════════════════════════════ -->
+    <footer class="land-footer">
+      <div class="land-footer-inner">
+        <span class="brand">
+          <span class="brand-dot"></span>
+          BAnalyzer
+        </span>
+        <nav style="display:flex;gap:1.5rem;align-items:center">
+          <a href="/privacidad" class="land-footer-copy" style="text-decoration:underline;text-underline-offset:3px">Política de privacidad</a>
+        </nav>
+        <p class="land-footer-copy">© 2026 BAnalyzer. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+  <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi perfil · BAnalyzer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('banalyzer_settings')||'{}');var t=(s.appearance&&s.appearance.theme)||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/profile.css" />
+    <script src="app/theme.js"></script>
+  </head>
+  <body>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-emoji" aria-hidden="true">🍌</span>
+          BAnalyzer
+        </a>
+        <nav class="header-nav" id="header-nav"></nav>
+      </div>
+    </header>
+
+    <main class="profile-page">
+
+      <div id="profile-loading" class="profile-state">
+        <div class="profile-state-spinner" aria-hidden="true"></div>
+        <p class="profile-state-text">Cargando perfil…</p>
+      </div>
+
+      <div id="profile-no-auth" class="profile-state" hidden>
+        <p class="eyebrow">Acceso restringido</p>
+        <h2 class="profile-state-heading">Inicia sesión para ver tu perfil</h2>
+        <p class="profile-state-sub">Necesitas una cuenta para acceder a esta página.</p>
+        <button class="btn-solid" id="go-login-btn">Iniciar sesión</button>
+      </div>
+
+      <div id="profile-content" class="profile-content" hidden>
+
+        <div class="profile-breadcrumb">
+          <a href="/app" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Volver al análisis
+          </a>
+        </div>
+
+        <!-- Profile hero -->
+        <section class="profile-hero">
+          <div class="profile-hero-inner">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar-lg" id="profile-avatar-lg"></div>
+              <button class="profile-avatar-edit-btn" id="profile-avatar-edit-btn" title="Cambiar foto de perfil" aria-label="Cambiar foto de perfil">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="profile-hero-info">
+              <h1 class="profile-hero-name" id="profile-hero-name">--</h1>
+              <p class="profile-hero-email" id="profile-hero-email">--</p>
+              <p class="profile-hero-meta" id="profile-hero-meta"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Toast notification -->
+        <div id="profile-toast" class="profile-toast" hidden aria-live="polite"></div>
+
+        <div class="profile-sections">
+
+          <!-- 01 Información personal -->
+          <div class="result-group">
+            <header class="section-header">
+              <p class="eyebrow">01 — Información personal</p>
+              <h2 class="section-title">Tu perfil</h2>
+              <p class="section-desc">Actualiza tu nombre, email y foto de perfil. El email se usa para iniciar sesión.</p>
+            </header>
+
+            <div class="card">
+              <form id="profile-form" class="profile-form" novalidate>
+                <div class="profile-form-grid">
+                  <label class="auth-label">
+                    Nombre completo
+                    <input type="text" name="name" id="field-name" class="auth-input" placeholder="Tu nombre" required autocomplete="name" />
+                  </label>
+                  <label class="auth-label">
+                    Dirección de email
+                    <input type="email" name="email" id="field-email" class="auth-input" placeholder="tu@email.com" required autocomplete="email" />
+                  </label>
+                  <label class="auth-label profile-form-full">
+                    Foto de perfil
+                    <div class="avatar-url-row">
+                      <input type="url" name="avatar" id="field-avatar" class="auth-input" placeholder="https://ejemplo.com/foto.jpg" autocomplete="photo" />
+                      <button type="button" class="btn-ghost btn-sm" id="clear-avatar-btn">Quitar</button>
+                    </div>
+                    <span class="field-hint">Pega la URL de una imagen. Deja en blanco para usar tus iniciales.</span>
+                  </label>
+                </div>
+                <div class="profile-form-footer">
+                  <p id="profile-form-msg" class="form-msg" hidden></p>
+                  <button type="submit" class="auth-submit profile-submit" id="profile-save-btn">Guardar cambios</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 02 Seguridad -->
+          <div class="result-group">
+            <header class="section-header">
+              <p class="eyebrow">02 — Seguridad</p>
+              <h2 class="section-title">Contraseña</h2>
+              <p class="section-desc">Cambia tu contraseña cuando quieras. Necesitarás la contraseña actual para confirmar el cambio.</p>
+            </header>
+
+            <div class="card">
+              <form id="password-form" class="profile-form" novalidate>
+                <div class="profile-form-grid">
+                  <label class="auth-label profile-form-full">
+                    Contraseña actual
+                    <input type="password" name="currentPassword" class="auth-input" placeholder="••••••••" required autocomplete="current-password" />
+                  </label>
+                  <label class="auth-label">
+                    Nueva contraseña
+                    <input type="password" name="newPassword" id="field-new-password" class="auth-input" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+                  </label>
+                  <label class="auth-label">
+                    Confirmar nueva contraseña
+                    <input type="password" name="confirmPassword" class="auth-input" placeholder="Repite la nueva contraseña" required autocomplete="new-password" />
+                  </label>
+                </div>
+                <div class="password-strength-wrap" id="password-strength-wrap" hidden>
+                  <div class="password-strength-bar">
+                    <div id="password-strength-fill" class="password-strength-fill"></div>
+                  </div>
+                  <span id="password-strength-label" class="password-strength-label"></span>
+                </div>
+                <div class="profile-form-footer">
+                  <p id="password-form-msg" class="form-msg" hidden></p>
+                  <button type="submit" class="auth-submit profile-submit" id="password-save-btn">Cambiar contraseña</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 03 Actividad -->
+          <div class="result-group">
+            <header class="section-header">
+              <p class="eyebrow">03 — Actividad</p>
+              <h2 class="section-title">Tu actividad</h2>
+              <p class="section-desc">Resumen de tu uso de BAnalyzer y los últimos anuncios que has analizado.</p>
+            </header>
+
+            <div class="card">
+              <p class="card-kicker">Estadísticas generales</p>
+              <div class="stats-grid">
+                <div class="stat-big">
+                  <strong id="stat-analyses" class="stat-big-value">--</strong>
+                  <span class="stat-big-label">Análisis</span>
+                </div>
+                <div class="stat-big">
+                  <strong id="stat-favorites" class="stat-big-value">--</strong>
+                  <span class="stat-big-label">Favoritos</span>
+                </div>
+                <div class="stat-big">
+                  <strong id="stat-alerts" class="stat-big-value">--</strong>
+                  <span class="stat-big-label">Alertas</span>
+                </div>
+                <div class="stat-big">
+                  <strong id="stat-member-days" class="stat-big-value">--</strong>
+                  <span class="stat-big-label">Días activo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <p class="card-kicker">Últimos análisis</p>
+              <div id="recent-analyses" class="recent-list">
+                <p class="panel-empty">Cargando…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zona de peligro -->
+          <div class="result-group danger-zone">
+            <header class="section-header section-header--danger">
+              <p class="eyebrow eyebrow--red">Zona de peligro</p>
+              <h2 class="section-title">Eliminar cuenta</h2>
+              <p class="section-desc">Esta acción es permanente e irreversible. Se eliminarán todos tus favoritos y alertas. Los análisis quedarán anonimizados.</p>
+            </header>
+
+            <div class="card card--danger">
+              <div class="danger-row">
+                <div class="danger-row-text">
+                  <p class="danger-row-title">Eliminar mi cuenta permanentemente</p>
+                  <p class="danger-row-desc">Tus datos personales serán borrados de forma definitiva.</p>
+                </div>
+                <button class="btn-danger" id="delete-account-btn">Eliminar cuenta</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Delete account confirmation modal -->
+    <div id="delete-modal" class="auth-modal-backdrop" hidden>
+      <div class="auth-modal">
+        <button class="auth-modal-close" id="delete-modal-close" aria-label="Cerrar">✕</button>
+        <p class="eyebrow eyebrow--red">Zona de peligro</p>
+        <h2 class="auth-title">¿Eliminar tu cuenta?</h2>
+        <p class="caption" style="margin-bottom:1.4rem;line-height:1.65">
+          Esta acción no se puede deshacer. Para confirmar, escribe tu email
+          <strong id="confirm-email-hint"></strong>.
+        </p>
+        <form id="delete-confirm-form" class="auth-form" novalidate>
+          <label class="auth-label">
+            Confirma tu email
+            <input type="email" name="confirmEmail" id="delete-confirm-email" class="auth-input" placeholder="tu@email.com" required autocomplete="off" />
+          </label>
+          <p class="auth-error" id="delete-error" hidden></p>
+          <button type="submit" class="auth-submit auth-submit--danger" id="delete-confirm-btn">
+            Sí, eliminar mi cuenta
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app/helpers.js"></script>
+    <script src="app/consent.js"></script>
+  <script src="app/auth.js"></script>
+    <script src="app/profile.js"></script>
+  </body>
+</html>
